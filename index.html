@@ -297,7 +297,7 @@ const CATS = [
   {id:"tips", name:"小撇步", icon:"!", d:"電腦與軟體常見問題的解決方法"}
 ];
 
-const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}};
+const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}};
 
 const STATUS = {
   login:{label:"登入", tip:"有帳號登入功能，部分內容需登入"},
@@ -485,15 +485,15 @@ const ITEMS = [
 {n:"VideoTrans", u:"https://www.kocpc.com.tw/archives/537168", c:"tool", d:"開源 AI 工具：影片轉字幕、自動翻譯再配音（電腦王阿達介紹文）。", t:["下載", "字幕"]},
 
 // ── 音樂・音效・配音
-{n:"TTSMaker", u:"https://ttsmaker.com/zh-hk", c:"audio", d:"免費文字轉語音，支援中文多種聲線，可商用。", t:["配音", "TTS"]},
-{n:"Suno", u:"https://suno.com/", c:"audio", d:"輸入描述就能用 AI 生成整首歌（含人聲）。", t:["AI", "音樂"], s:"login"},
-{n:"AIVA", u:"https://www.aiva.ai/", c:"audio", d:"AI 作曲工具，適合做配樂；免費版商用有限制。", t:["AI", "配樂"], s:"login"},
-{n:"Stable Audio", u:"https://stableaudio.com/", c:"audio", d:"Stability AI 的 AI 音樂與音效生成工具，主打可商用的模型；免費方案有額度限制。", t:["AI", "音樂", "音效"], s:"login"},
-{n:"BBC Sound Effects", u:"https://sound-effects.bbcrewind.co.uk/search", c:"audio", d:"BBC 釋出的大量音效庫，個人與教育使用免費，商用需另外授權。", t:["音效"]},
-{n:"Casper 免費音效庫", u:"https://www.casper.tw/sound-effects/zh-tw/", c:"audio", d:"十萬多個免費 MP3 音效，提示音、遊戲、動物、自然、交通等分類，可直接試聽下載，不用註冊。", t:["音效", "中文", "免註冊"], s:"login"},
-{n:"配乐大师", u:"https://bgm.sucaijishi.com/?screen=ai-music", c:"audio", d:"中文配樂素材站，也有 AI 配樂功能。", t:["配樂", "簡中"]},
-{n:"Music to MIDI", u:"https://musictomidi.com/zh", c:"audio", d:"把音樂檔轉成 MIDI 譜，方便扒譜或編曲。", t:["MIDI", "AI"], s:"login"},
-{n:"AudioJungle", u:"https://audiojungle.net/", c:"audio", d:"Envato 的付費音樂與音效市集，單曲購買授權。", t:["音樂", "付費"], s:"login"},
+{n:"TTSMaker", u:"https://ttsmaker.com/zh-hk", c:"audio", d:"免費文字轉語音，支援中文多種聲線，可商用。", t:["配音", "TTS"], g:"tts"},
+{n:"Suno", u:"https://suno.com/", c:"audio", d:"輸入描述就能用 AI 生成整首歌（含人聲）。", t:["AI", "音樂"], s:"login", g:"ai"},
+{n:"AIVA", u:"https://www.aiva.ai/", c:"audio", d:"AI 作曲工具，適合做配樂；免費版商用有限制。", t:["AI", "配樂"], s:"login", g:"ai"},
+{n:"Stable Audio", u:"https://stableaudio.com/", c:"audio", d:"Stability AI 的 AI 音樂與音效生成工具，主打可商用的模型；免費方案有額度限制。", t:["AI", "音樂", "音效"], s:"login", g:"ai"},
+{n:"BBC Sound Effects", u:"https://sound-effects.bbcrewind.co.uk/search", c:"audio", d:"BBC 釋出的大量音效庫，個人與教育使用免費，商用需另外授權。", t:["音效"], g:"sfx"},
+{n:"Casper 免費音效庫", u:"https://www.casper.tw/sound-effects/zh-tw/", c:"audio", d:"十萬多個免費 MP3 音效，提示音、遊戲、動物、自然、交通等分類，可直接試聽下載，不用註冊。", t:["音效", "中文", "免註冊"], s:"login", g:"sfx"},
+{n:"配乐大师", u:"https://bgm.sucaijishi.com/?screen=ai-music", c:"audio", d:"中文配樂素材站，也有 AI 配樂功能。", t:["配樂", "簡中"], g:"sfx"},
+{n:"Music to MIDI", u:"https://musictomidi.com/zh", c:"audio", d:"把音樂檔轉成 MIDI 譜，方便扒譜或編曲。", t:["MIDI", "AI"], s:"login", g:"ai"},
+{n:"AudioJungle", u:"https://audiojungle.net/", c:"audio", d:"Envato 的付費音樂與音效市集，單曲購買授權。", t:["音樂", "付費"], s:"login", g:"sfx"},
 
 // ── AI 生成工具
 {n:"ChatGPT", u:"https://chatgpt.com/", c:"ai", d:"OpenAI 的 AI 對話助理，可寫文案、發想、問問題。", t:["文字", "對話"], s:"login"},
