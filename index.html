@@ -268,7 +268,6 @@ button, a, .cat, .tag, .mark, .sel, input, select{touch-action:manipulation;-web
       <h3>標籤說明</h3>
       <div class="legend" id="legend"></div>
       <ul>
-        <li>所有連結都在 2026-11-19 實際連線檢查過。部分網站（如 Pixabay、Pexels、Canva、Flaticon）會擋自動程式，回應的是防護頁，代表網站本身正常運作。</li>
         <li>按卡片右下角「標記失效」可以記下打不開的網站，只存在你這台裝置的瀏覽器裡，再按一次取消。</li>
         <li>「可商用」是依據網站本身的說明，實際使用前仍建議再看一次該素材的授權條款。</li>
       </ul>
@@ -694,7 +693,7 @@ const TIPS = [
   function renderStats(){
     const cats = CATS.length-1;
     const d = Object.keys(dead).length;
-    $("#stats").innerHTML = `<span><b>${ITEMS.length}</b>個網站</span><span><b>${cats}</b>個分類</span>${d?"":'<span class="ok okall"><b>✓</b>連結皆可開啟</span>'}<span class="date">檢查於 2026-11-19</span>` + (d?`<span class="bad"><b>${d}</b>你標記失效</span>`:"");
+    $("#stats").innerHTML = `<span><b>${ITEMS.length}</b>個網站</span><span><b>${cats}</b>個分類</span>${d?"":'<span class="ok okall"><b>✓</b>連結皆可開啟</span>'}` + (d?`<span class="bad"><b>${d}</b>你標記失效</span>`:"");
   }
   function badge(s, extra){
     if(!s) return "";
