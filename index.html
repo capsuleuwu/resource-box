@@ -149,6 +149,8 @@ a.title:focus{outline:none}
 .tipcode{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
 .tipcode code{min-width:0;overflow-wrap:anywhere}
 .tipcode .copy{flex:none;margin-left:auto}
+.tipcode a.copy{text-decoration:none;position:relative;z-index:2}
+.tipnote{font-size:12.5px;color:var(--sub)}
 .card.tip .title{flex:none}
 .card.dead{opacity:.55}
 .card.dead .title{text-decoration:line-through}
@@ -634,7 +636,8 @@ const ITEMS = [
 
 const TIPS = [
   {n:"電腦版 Google Drive 卡住", d:"關掉 Google Drive，按 Win + R 開啟「執行」視窗（或用檔案總管網址列）輸入下面路徑，刪除裡面的快取資料夾後重開。", code:"%LOCALAPPDATA%\\Google\\DriveFS"},
-  {n:"Win + R 快速開啟", d:"按 Windows 鍵 + R 會跳出「執行」視窗，輸入路徑或指令再按 Enter，就能直接開資料夾或程式。例如輸入下面指令會打開暫存資料夾，刪掉裡面的檔案可以清出空間。", code:"%temp%"}
+  {n:"Win + R 快速開啟", d:"按 Windows 鍵 + R 會跳出「執行」視窗，輸入路徑或指令再按 Enter，就能直接開資料夾或程式。例如輸入下面指令會打開暫存資料夾，刪掉裡面的檔案可以清出空間。", code:"%temp%"},
+  {n:"電子乖乖", d:"綠色乖乖 360° 旋轉影片（黑底 MP4），放在電腦桌面或螢幕保護程式，祈求電腦和檔案「乖乖」不當機。", url:"https://media.discordapp.net/attachments/545989402120290319/1576552354780684400/AQORjGjLIaV4BmIu1_mWs8ZezsEx8t9uFpAXrzVsKgYqdH7sZgmkiRiV-NLjj-H-EbyhnaXub_K4K75nh0gTO1iC2dr5V4a_YrDuQi4.mp4?ex=6b0d564c&is=6b0c04cc&hm=45e3bd7f6718e6f69b17e7f3efe5f6f4698ccfc57bd4bf82115ef1a611e42f87", btn:"下載影片", note:"Discord 連結，可能會過期"}
 ];
 
 </script>
@@ -761,7 +764,11 @@ const TIPS = [
     });
     return html;
   }
-  function tipCard(t){ return `<article class="card tip"><div class="title">${esc(t.n)}</div><p class="desc">${esc(t.d)}</p><div class="tipcode"><code>${esc(t.code)}</code><button class="copy" data-copy="${esc(t.code)}">複製</button></div></article>`; }
+  function tipCard(t){
+    // 小撇步：有指令就顯示「複製」；有網址就顯示「開啟／下載」按鈕
+    const tail = t.code ? `<div class="tipcode"><code>${esc(t.code)}</code><button class="copy" data-copy="${esc(t.code)}">複製</button></div>`
+               : t.url ? `<div class="tipcode"><span class="tipnote">${esc(t.note||"")}</span><a class="copy" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.btn||"開啟")}</a></div>` : "";
+    return `<article class="card tip"><div class="title">${esc(t.n)}</div><p class="desc">${esc(t.d)}</p>${tail}</article>`; }
   $("#legend").innerHTML = Object.entries(STATUS).map(([k,o])=>`<div><span class="badge b-${k}">${o.label}</span>${esc(o.tip)}</div>`).join("");
 
   document.addEventListener("click", e=>{
