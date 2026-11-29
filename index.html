@@ -515,6 +515,7 @@ const ITEMS = [
 {n:"標小智", u:"https://www.logosc.cn/", c:"ai", d:"輸入品牌名稱，AI 自動產生 Logo 與 VI。", t:["Logo", "簡中"], s:"login"},
 {n:"U鈣網", u:"https://www.uugai.com/", c:"ai", d:"輸入文字就能產生 Logo，可免費下載。", t:["Logo", "簡中"]},
 {n:"DesignEvo", u:"https://www.designevo.com/cn/", c:"ai", d:"8000 多個 Logo 模板，線上編輯產生 Logo。", t:["Logo", "模板"], s:"login"},
+{n:"Perplexity", u:"https://www.perplexity.ai/", c:"ai", d:"AI 搜尋引擎，回答會附上資料來源連結。", t:["搜尋", "對話"], s:"login"},
 
 // ── 圖片小工具
 {n:"remove.bg", u:"https://www.remove.bg/zh", c:"tool", d:"上傳照片自動去背，幾秒完成。", t:["去背"], s:"login"},
@@ -598,6 +599,10 @@ const ITEMS = [
 {n:"Color Game", u:"https://color.method.ac/", c:"learn", d:"配色與色彩辨識練習遊戲。", t:["練習", "色彩"]},
 {n:"色感測試", u:"https://game.ioxapp.com/eye-test/game.html", c:"learn", d:"找出不同色塊的色感小遊戲。", t:["練習", "色彩"]},
 {n:"PAPAYA 電腦教室", u:"https://www.youtube.com/@papayaclass", c:"learn", d:"用淺白方式教常用電腦軟體，從 Photoshop、Excel 到 AI 工具都有。", t:["YouTube", "軟體教學", "中文"]},
+{n:"Shortcuts.design", u:"https://shortcuts.design/", c:"learn", d:"Figma、Photoshop、Illustrator、AE 等設計軟體的快捷鍵總整理。", t:["快捷鍵", "設計軟體"]},
+{n:"Replit", u:"https://replit.com/", c:"learn", d:"在瀏覽器裡直接寫程式、執行與分享，免安裝；免費方案有用量限制。", t:["程式", "線上編輯"], s:"login"},
+{n:"regex101", u:"https://regex101.com/", c:"learn", d:"線上測試正規表示式（Regex），會逐段解釋每個符號的意思。", t:["程式", "Regex"]},
+{n:"explainshell", u:"https://explainshell.com/", c:"learn", d:"貼上終端機指令，逐段解釋每個參數在做什麼。", t:["程式", "指令"]},
 
 // ── 效率・雲端・其他
 {n:"Google 翻譯", u:"https://translate.google.com.tw/", c:"work", d:"文字、文件、網頁翻譯。", t:["翻譯"]},
@@ -620,6 +625,9 @@ const ITEMS = [
 {n:"Smallpdf", u:"https://smallpdf.com/", c:"tool", d:"PDF 壓縮、轉檔、合併等線上工具。", t:["PDF"], s:"login"},
 {n:"PDF Compressor", u:"https://pdfcompressor.com/zh/", c:"tool", d:"免費線上壓縮 PDF，不需註冊。", t:["PDF", "壓縮"]},
 {n:"Ezgif", u:"https://ezgif.com/", c:"tool", d:"線上 GIF 製作、壓縮、裁切、轉檔。", t:["GIF", "壓縮"]},
+{n:"iLovePDF", u:"https://www.ilovepdf.com/", c:"tool", d:"免費 PDF 合併、分割、壓縮、轉檔等線上工具。", t:["PDF"]},
+{n:"Squoosh", u:"https://squoosh.app/", c:"tool", d:"Google 出品的圖片壓縮工具，左右對照畫質、可轉 WebP／AVIF，在瀏覽器裡處理不上傳。", t:["壓縮", "轉檔"]},
+{n:"Carbon", u:"https://carbon.now.sh/", c:"tool", d:"把程式碼做成好看的截圖，可選配色主題與字體。", t:["程式碼", "截圖"]},
 {n:"Trello", u:"https://trello.com/", c:"work", d:"看板式任務管理工具。", t:["專案管理"], s:"login"},
 {n:"TimeTree", u:"https://timetreeapp.com/", c:"work", d:"可多人共用的行事曆。", t:["行事曆"], s:"login"},
 {n:"issuu", u:"https://issuu.com/home/publisher", c:"work", d:"線上發行電子雜誌與作品集，此連結是發行者後台。", t:["作品集"], s:"login"},
@@ -631,6 +639,19 @@ const ITEMS = [
 {n:"各式資源合集（Google 雲端）", u:"https://drive.google.com/drive/folders/1UzQBJY8P1VlOhx-O4br3SHGPYW9ERQss", c:"work", d:"Google 雲端分享資料夾，收錄各式資源。", t:["Google 雲端"], s:"cloud"},
 {n:"MEGA 雲端硬碟", u:"https://mega.io/zh-hant", c:"work", d:"加密雲端硬碟，免費帳號就有大容量空間，常用來分享大型素材檔。", t:["MEGA", "雲端"], s:"login"},
 {n:"GitHub", u:"https://github.com/", c:"work", d:"程式碼與專案的雲端存放平台，也能用 GitHub Pages 免費架設網站。", t:["程式碼", "架站"], s:"login"},
+{n:"Notion", u:"https://www.notion.com/", c:"work", d:"筆記、資料庫、專案管理整合在一起的工作空間。", t:["筆記", "專案管理"], s:"login"},
+{n:"DeepL 翻譯", u:"https://www.deepl.com/zh/translator", c:"work", d:"語意自然的 AI 翻譯，支援中英日等多國語言與文件翻譯；免費版有字數限制。", t:["翻譯"]},
+{n:"Grammarly", u:"https://www.grammarly.com/", c:"work", d:"英文寫作檢查，修正文法、拼字與語氣；基本功能免費。", t:["英文", "寫作"], s:"login"},
+{n:"Hemingway Editor", u:"https://hemingwayapp.com/", c:"work", d:"把英文長句、被動語態標出來，讓文章更好讀；網頁版免費。", t:["英文", "寫作"]},
+{n:"Wolfram|Alpha", u:"https://www.wolframalpha.com/", c:"work", d:"計算型知識引擎：數學、單位換算、統計資料都能直接算；基本功能免費。", t:["計算", "查資料"]},
+{n:"Internet Archive", u:"https://archive.org/", c:"work", d:"網路檔案館，可查網站的舊版本（Wayback Machine），也有大量公版書、影音。", t:["存檔", "舊網頁"]},
+{n:"SimilarSites", u:"https://similarsites.com/", c:"work", d:"輸入網址找出類似的網站，適合找替代方案。", t:["找網站"]},
+{n:"JustPaste.it", u:"https://justpaste.it/", c:"work", d:"貼上文字或圖片，馬上產生分享連結，不用註冊。", t:["分享", "文字"]},
+{n:"10 Minute Mail", u:"https://10minutemail.com/", c:"work", d:"10 分鐘後自動失效的臨時信箱，註冊不想留真實 Email 時用。", t:["臨時信箱"]},
+{n:"Fast.com", u:"https://fast.com/", c:"work", d:"Netflix 出的網速測試，打開就開始測。", t:["網速"]},
+{n:"Downdetector", u:"https://downdetector.com/", c:"work", d:"查某個網站或服務是不是大家都連不上（還是只有你）。", t:["網站狀態"]},
+{n:"Have I Been Pwned", u:"https://haveibeenpwned.com/", c:"work", d:"輸入 Email 查是否出現在外洩資料中，提醒你該換密碼。", t:["資安", "密碼"]},
+{n:"VirusTotal", u:"https://www.virustotal.com/", c:"work", d:"上傳檔案或貼網址，用數十家防毒引擎一起掃毒。", t:["資安", "掃毒"]},
 {n:"114 學年因材網動畫製作成果", u:"https://capsuleuwu.notion.site/114-14afdfcdc805800baa48eb244c4ba5b0", c:"work", d:"114 學年因材網動畫製作的成果整理頁面（Notion 公開頁）。", t:["Notion", "因材網", "動畫"]},
 ];
 
