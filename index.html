@@ -840,7 +840,17 @@ const TIPS = [
   const step = () => cs.clientWidth + GAP;
   const page = () => Math.round((target ?? cs.scrollLeft)/step());
   function arrows(){ const p = page(); $("#prev").disabled = p<=0; $("#next").disabled = p>=pages-1; }
-  function go(p){ p=Math.max(0,Math.min(p,pages-1)); target=Math.min(p*step(), maxS()); arrows(); cs.scrollTo({left:target}); }
+  // 左右翻頁：自己控制動畫，0.26 秒快速滑到定位（瀏覽器內建的平滑捲動太慢）
+  let anim=0;
+  function go(p){ p=Math.max(0,Math.min(p,pages-1)); target=Math.min(p*step(), maxS()); arrows();
+    const from=cs.scrollLeft, to=target, dist=to-from; if(Math.abs(dist)<1) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, dur = reduce?0:260, t0=performance.now(), id=++anim;
+    cs.style.scrollSnapType="none"; cs.style.scrollBehavior="auto";
+    const ease = x => 1-Math.pow(1-x,3);
+    const tick = now => { if(id!==anim) return; const k = dur? Math.min(1,(now-t0)/dur) : 1;
+      cs.scrollLeft = from + dist*ease(k);
+      if(k<1) requestAnimationFrame(tick); else { cs.scrollLeft=to; cs.style.scrollSnapType=""; cs.style.scrollBehavior=""; target=null; arrows(); } };
+    requestAnimationFrame(tick); }
   $("#next").addEventListener("click",()=>go(page()+1));
   $("#prev").addEventListener("click",()=>go(page()-1));
   cs.addEventListener("scrollend",()=>{ target=null; arrows(); });
