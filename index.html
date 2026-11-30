@@ -855,7 +855,7 @@ const TIPS = [
   function toAll(){ if(cat==="all") return; cat="all"; renderCats(); layout(); target=null; cs.style.scrollBehavior="auto"; cs.scrollLeft=0; cs.style.scrollBehavior=""; arrows(); try{ history.replaceState(null,"",location.pathname);}catch(_){} }
   $("#q").addEventListener("input", ()=>{ if($("#q").value.trim()) toAll(); render(); });
   const stl = () => { const o=$("#st").selectedOptions[0]; $("#stl").textContent = o ? (o.dataset.s||o.text) : "全部狀態"; };
-  $("#st").addEventListener("change", ()=>{ stl(); render(); toTop(); syncMenu(); });
+  $("#st").addEventListener("change", ()=>{ stl(); if($("#st").value==="dead") toAll(); /* 看「我標記失效的」時一律回到「全部」 */ render(); toTop(); syncMenu(); });
   // 自訂下拉選單：只在有滑鼠的裝置啟用
   const sel = $(".sel"), stEl = $("#st");
   const fine = window.matchMedia("(any-pointer:fine), (any-hover:hover), (min-width:1100px)");
