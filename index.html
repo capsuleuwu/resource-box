@@ -847,7 +847,7 @@ const TIPS = [
   // 左右翻頁：自己控制動畫，0.34 秒滑到定位（瀏覽器內建的平滑捲動太慢）
   let anim=0;
   function go(p){ p=Math.max(0,Math.min(p,pages-1)); target=Math.min(p*step(), maxS()); arrows();
-    const from=cs.scrollLeft, to=target, dist=to-from; if(Math.abs(dist)<1) return;
+    const from=cs.scrollLeft, to=target, dist=to-from; if(Math.abs(dist)<1){ cs.style.scrollSnapType=""; cs.style.scrollBehavior=""; target=null; return; }
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, dur = reduce?0:340, t0=performance.now(), id=++anim;
     cs.style.scrollSnapType="none"; cs.style.scrollBehavior="auto";
     const ease = x => 1-Math.pow(1-x,3);
@@ -855,6 +855,17 @@ const TIPS = [
       cs.scrollLeft = from + dist*ease(k);
       if(k<1) requestAnimationFrame(tick); else { cs.scrollLeft=to; cs.style.scrollSnapType=""; cs.style.scrollBehavior=""; target=null; arrows(); } };
     requestAnimationFrame(tick); }
+  // 觸控滑動：手指拖動時跟著移動，放開後用跟箭頭一樣的 0.34 秒動畫停到整頁
+  (function(){ let sx=0, sy=0, sl=0, mode=null, p0=0;
+    cs.addEventListener("touchstart",e=>{ if(e.touches.length!==1) return; anim++; const t=e.touches[0]; sx=t.clientX; sy=t.clientY; sl=cs.scrollLeft; p0=Math.round(sl/step()); mode=null; cs.style.scrollSnapType="none"; cs.style.scrollBehavior="auto"; },{passive:true});
+    cs.addEventListener("touchmove",e=>{ if(mode==="y") return; const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+      if(!mode){ if(Math.abs(dx)<6 && Math.abs(dy)<6) return; mode = Math.abs(dx)>Math.abs(dy) ? "x" : "y"; if(mode==="y"){ cs.style.scrollSnapType=""; cs.style.scrollBehavior=""; return; } }
+      e.preventDefault(); cs.scrollLeft = sl - dx; },{passive:false});
+    cs.addEventListener("touchend",e=>{ if(mode!=="x"){ if(mode===null){ cs.style.scrollSnapType=""; cs.style.scrollBehavior=""; } return; }
+      const dx=(e.changedTouches[0]||{clientX:sx}).clientX-sx; target=null;
+      go(Math.abs(dx)>40 ? p0+(dx<0?1:-1) : p0); },{passive:true});
+    cs.addEventListener("touchcancel",()=>{ if(mode==="x"){ target=null; go(p0); } },{passive:true});
+  })();
   $("#next").addEventListener("click",()=>go(page()+1));
   $("#prev").addEventListener("click",()=>go(page()-1));
   cs.addEventListener("scrollend",()=>{ target=null; arrows(); });
