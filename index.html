@@ -304,7 +304,7 @@ const CATS = [
   {id:"tips", name:"小撇步", icon:"!", d:"電腦與軟體常見問題的解決方法"}
 ];
 
-const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}, motion:{base:"動畫工具與素材",ai:"AI 動畫工具"}, tool:{design:"線上設計",img:"圖片處理",gen:"圖形產生器",compress:"壓縮・轉檔",pdf:"PDF 工具",video:"影音錄製・剪輯"}, work:{cloud:"雲端硬碟",note:"筆記・行程",lang:"翻譯・寫作",info:"查資料",util:"電腦・網路小工具",sec:"資安檢查",other:"其他"}};
+const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}, motion:{plugin:"AE 外掛・腳本",ref:"AE 參考・圖鑑",tpl:"模板・素材",app:"動畫軟體・線上工具",ai:"AI 動畫工具"}, tool:{design:"線上設計",img:"圖片處理",gen:"圖形產生器",compress:"壓縮・轉檔",pdf:"PDF 工具",video:"影音錄製・剪輯"}, work:{cloud:"雲端硬碟",note:"筆記・行程",lang:"翻譯・寫作",info:"查資料",util:"電腦・網路小工具",sec:"資安檢查",other:"其他"}};
 
 const STATUS = {
   login:{label:"登入", tip:"有帳號登入功能，部分內容需登入"},
@@ -454,25 +454,25 @@ const ITEMS = [
 {n:"Duotone", u:"https://duotone.shapefactory.co/", c:"color", d:"把照片做成雙色調效果，可上傳自己的圖。", t:["雙色調", "照片"]},
 
 // ── 影片・動畫
-{n:"Duik（官方 GitHub）", u:"https://github.com/RxLaboratory/Duik/releases/latest", c:"motion", d:"AE 免費開源的角色綁定動畫腳本，可做骨架、IK。連到最新版下載頁。", t:["AE", "綁定", "開源"], s:"login", g:"base"},
-{n:"AE 表達式圖鑑", u:"https://capsuleuwu.github.io/AE-Expression-Guide/", c:"motion", d:"常用 After Effects 表達式整理，附效果說明，可直接複製套用。", t:["AE", "表達式", "中文"], g:"base"},
-{n:"AE 內建特效圖鑑", u:"https://capsuleuwu.github.io/AE-Effects-Guide/", c:"motion", d:"AE 內建特效中英對照，每個特效都有動態預覽，找效果時很好查。", t:["AE", "特效", "中文"], g:"base"},
-{n:"Davey（@daveylovescode）", u:"https://x.com/daveylovescode", c:"motion", d:"Motion Fun 免費 AE 工具作者的 X 帳號，會發布新工具與更新消息。", t:["AE", "社群", "X"], s:"login", g:"base"},
-{n:"Jitter", u:"https://jitter.video/", c:"motion", d:"線上動態設計工具，像 Figma 一樣拖拉做出 UI 動畫、社群短片。", t:["動態設計", "線上"], s:"login", g:"base"},
-{n:"Lyrica", u:"https://lyrica.jp/en/", c:"motion", d:"以音樂為主的 MV 製作工具，專做歌詞動態字幕。", t:["歌詞動畫", "MV"], g:"base"},
-{n:"文字畫像 APNG 製作器", u:"https://kumachansteps.github.io/trpg-web-tools/tools/text-apng-maker/", c:"motion", d:"線上製作文字動畫字卡、字幕，輸出透明背景 APNG。", t:["文字動畫", "APNG", "線上"], g:"base"},
-{n:"字會動 64 式", u:"https://pound0423.github.io/claude-animated-text/", c:"motion", d:"64 種文字動態範例，輸入文字即時預覽，附可貼給 AI 的指令，支援綠幕去背。", t:["文字動畫", "AI 指令", "中文"], g:"base"},
-{n:"Cavalry", u:"https://cavalry.studio/en/", c:"motion", d:"程序化 2D 動畫軟體，免費版就能做很多動態圖形。", t:["動態設計", "軟體"], s:"login", g:"base"},
-{n:"Cavalry 中文化（GitHub）", u:"https://github.com/little-house-studio/Cavalry_CN", c:"motion", d:"Cavalry 的中文化介面檔案。", t:["中文化"], s:"login", g:"base"},
-{n:"MotionElements 免費 AE 模板", u:"https://www.motionelements.com/zh-hant/free/after-effects-templates", c:"motion", d:"免費 After Effects 模板，有開場、字卡、轉場等。", t:["AE", "模板"], s:"login", g:"base"},
-{n:"NewCGer 牛 C G", u:"https://www.newcger.com/", c:"motion", d:"AE/PR 模板、外掛與教學資源站；部分資源授權不明，使用前請確認。", t:["AE", "模板", "簡中"], s:"login", g:"base"},
-{n:"AE 模板網", u:"https://aemuban.com/", c:"motion", d:"AE 模板分享站，現在要登入才能瀏覽；部分模板授權不明，商用前請確認。", t:["AE", "模板"], s:"login", g:"base"},
-{n:"LottieFiles", u:"https://lottiefiles.com/", c:"motion", d:"免費 Lottie 動畫庫，AE 動畫匯出成網頁可用的 JSON。", t:["Lottie", "動畫"], s:"login", g:"base"},
-{n:"cubic-bezier.com", u:"https://cubic-bezier.com/", c:"motion", d:"調整貝茲曲線緩動並預覽，參數可直接給工程師。", t:["緩動", "曲線"], g:"base"},
-{n:"Mosh-Pro", u:"https://moshpro.app/", c:"motion", d:"原 PhotoMosh 改為付費 App，做故障風與影像特效。", t:["故障風", "特效"], g:"base"},
-{n:"cano（BOOTH）", u:"https://canosan.booth.pm/", c:"motion", d:"日本創作者的免費動態素材：雜訊、光暈、漏光、雪花、手繪線條等，也有 AE 腳本。禁止二次配布、不可自稱原創。", t:["免費", "疊加素材", "AE 腳本", "日文"], g:"base"},
-{n:"rurei（Ko-fi 商店）", u:"https://ko-fi.com/cola6/shop", c:"motion", d:"免費 AE 外掛：玻璃碎裂 Glass Shatter、Oboro、Utility Vol.1（粗糙邊緣、顆粒等），另有 VJ 介面素材包。自由付費，填 0 即可下載。", t:["AE 外掛", "免費", "VJ 素材"], g:"base"},
-{n:"Zink Tools", u:"https://zinktools.com/", c:"motion", d:"655 個免費 AE 外掛：動漫特效、衝擊幀、賽璐璐煙霧、3D 相機、綁定與模擬等，支援 AE 2023 以上、Windows／Mac。", t:["AE 外掛", "免費", "動漫特效"], g:"base"},
+{n:"Duik（官方 GitHub）", u:"https://github.com/RxLaboratory/Duik/releases/latest", c:"motion", d:"AE 免費開源的角色綁定動畫腳本，可做骨架、IK。連到最新版下載頁。", t:["AE", "綁定", "開源"], s:"login", g:"plugin"},
+{n:"AE 表達式圖鑑", u:"https://capsuleuwu.github.io/AE-Expression-Guide/", c:"motion", d:"常用 After Effects 表達式整理，附效果說明，可直接複製套用。", t:["AE", "表達式", "中文"], g:"ref"},
+{n:"AE 內建特效圖鑑", u:"https://capsuleuwu.github.io/AE-Effects-Guide/", c:"motion", d:"AE 內建特效中英對照，每個特效都有動態預覽，找效果時很好查。", t:["AE", "特效", "中文"], g:"ref"},
+{n:"Davey（@daveylovescode）", u:"https://x.com/daveylovescode", c:"motion", d:"Motion Fun 免費 AE 工具作者的 X 帳號，會發布新工具與更新消息。", t:["AE", "社群", "X"], s:"login", g:"plugin"},
+{n:"Jitter", u:"https://jitter.video/", c:"motion", d:"線上動態設計工具，像 Figma 一樣拖拉做出 UI 動畫、社群短片。", t:["動態設計", "線上"], s:"login", g:"app"},
+{n:"Lyrica", u:"https://lyrica.jp/en/", c:"motion", d:"以音樂為主的 MV 製作工具，專做歌詞動態字幕。", t:["歌詞動畫", "MV"], g:"app"},
+{n:"文字畫像 APNG 製作器", u:"https://kumachansteps.github.io/trpg-web-tools/tools/text-apng-maker/", c:"motion", d:"線上製作文字動畫字卡、字幕，輸出透明背景 APNG。", t:["文字動畫", "APNG", "線上"], g:"app"},
+{n:"字會動 64 式", u:"https://pound0423.github.io/claude-animated-text/", c:"motion", d:"64 種文字動態範例，輸入文字即時預覽，附可貼給 AI 的指令，支援綠幕去背。", t:["文字動畫", "AI 指令", "中文"], g:"app"},
+{n:"Cavalry", u:"https://cavalry.studio/en/", c:"motion", d:"程序化 2D 動畫軟體，免費版就能做很多動態圖形。", t:["動態設計", "軟體"], s:"login", g:"app"},
+{n:"Cavalry 中文化（GitHub）", u:"https://github.com/little-house-studio/Cavalry_CN", c:"motion", d:"Cavalry 的中文化介面檔案。", t:["中文化"], s:"login", g:"app"},
+{n:"MotionElements 免費 AE 模板", u:"https://www.motionelements.com/zh-hant/free/after-effects-templates", c:"motion", d:"免費 After Effects 模板，有開場、字卡、轉場等。", t:["AE", "模板"], s:"login", g:"tpl"},
+{n:"NewCGer 牛 C G", u:"https://www.newcger.com/", c:"motion", d:"AE/PR 模板、外掛與教學資源站；部分資源授權不明，使用前請確認。", t:["AE", "模板", "簡中"], s:"login", g:"tpl"},
+{n:"AE 模板網", u:"https://aemuban.com/", c:"motion", d:"AE 模板分享站，現在要登入才能瀏覽；部分模板授權不明，商用前請確認。", t:["AE", "模板"], s:"login", g:"tpl"},
+{n:"LottieFiles", u:"https://lottiefiles.com/", c:"motion", d:"免費 Lottie 動畫庫，AE 動畫匯出成網頁可用的 JSON。", t:["Lottie", "動畫"], s:"login", g:"tpl"},
+{n:"cubic-bezier.com", u:"https://cubic-bezier.com/", c:"motion", d:"調整貝茲曲線緩動並預覽，參數可直接給工程師。", t:["緩動", "曲線"], g:"ref"},
+{n:"Mosh-Pro", u:"https://moshpro.app/", c:"motion", d:"原 PhotoMosh 改為付費 App，做故障風與影像特效。", t:["故障風", "特效"], g:"app"},
+{n:"cano（BOOTH）", u:"https://canosan.booth.pm/", c:"motion", d:"日本創作者的免費動態素材：雜訊、光暈、漏光、雪花、手繪線條等，也有 AE 腳本。禁止二次配布、不可自稱原創。", t:["免費", "疊加素材", "AE 腳本", "日文"], g:"tpl"},
+{n:"rurei（Ko-fi 商店）", u:"https://ko-fi.com/cola6/shop", c:"motion", d:"免費 AE 外掛：玻璃碎裂 Glass Shatter、Oboro、Utility Vol.1（粗糙邊緣、顆粒等），另有 VJ 介面素材包。自由付費，填 0 即可下載。", t:["AE 外掛", "免費", "VJ 素材"], g:"plugin"},
+{n:"Zink Tools", u:"https://zinktools.com/", c:"motion", d:"655 個免費 AE 外掛：動漫特效、衝擊幀、賽璐璐煙霧、3D 相機、綁定與模擬等，支援 AE 2023 以上、Windows／Mac。", t:["AE 外掛", "免費", "動漫特效"], g:"plugin"},
 {n:"make-the-film（AI 做動畫短片）", u:"https://github.com/JamesDimachkie/make-the-film", c:"motion", d:"給 Claude Code、Codex 等 AI 寫程式工具用的 Skill：一兩句話描述影片，AI 自己寫程式算出畫面、配音效，輸出完整短片。開源免費。", t:["AI", "動畫", "開源"], g:"ai"},
 {n:"Coverr", u:"https://coverr.co/", c:"media", d:"免費影片素材，可商用不需標註，很適合網頁背景影片。", t:["影片", "可商用"], s:"login", g:"video"},
 {n:"NASA 影像庫", u:"https://images.nasa.gov/", c:"media", d:"NASA 官方太空照片與影片，大多屬公眾領域。", t:["太空", "公眾領域"], g:"both"},
