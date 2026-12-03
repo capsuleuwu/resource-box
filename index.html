@@ -310,7 +310,7 @@ const CATS = [
   {id:"tips", name:"小撇步", icon:"!", d:"電腦與軟體常見問題的解決方法"}
 ];
 
-const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}, ai:{tool:"AI 工具",prompt:"提示詞 Prompt"}, motion:{plugin:"AE 外掛・腳本",ref:"AE 參考・圖鑑",tpl:"模板・素材",app:"動畫軟體・線上工具",ai:"AI 動畫工具"}, tool:{design:"線上設計",img:"圖片處理",gen:"圖形產生器",compress:"壓縮・轉檔",pdf:"PDF 工具",video:"影音錄製・剪輯"}, work:{cloud:"雲端硬碟",note:"筆記・行程",lang:"翻譯・寫作",info:"查資料",util:"電腦・網路小工具",sec:"資安檢查",other:"其他"}};
+const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}, ai:{chat:"AI 對話・搜尋",img:"AI 圖像・設計",logo:"AI Logo 產生",video:"AI 影片・圖表",prompt:"提示詞 Prompt"}, motion:{plugin:"AE 外掛・腳本",ref:"AE 參考・圖鑑",tpl:"模板・素材",app:"動畫軟體・線上工具",ai:"AI 動畫工具"}, tool:{design:"線上設計",img:"圖片處理",gen:"圖形產生器",compress:"壓縮・轉檔",pdf:"PDF 工具",video:"影音錄製・剪輯"}, work:{cloud:"雲端硬碟",note:"筆記・行程",lang:"翻譯・寫作",info:"查資料",util:"電腦・網路小工具",sec:"資安檢查",other:"其他"}};
 
 const STATUS = {
   login:{label:"登入", tip:"有帳號登入功能，部分內容需登入"},
@@ -512,23 +512,23 @@ const ITEMS = [
 {n:"Myinstants（韓國熱門）", u:"https://www.myinstants.com/ko/index/kr/", c:"audio", d:"迷因音效按鈕牆，點一下就播放，可下載 MP3；此連結為韓國熱門音效。多為網友上傳，商用前請確認版權。", t:["迷因", "音效", "韓國"], g:"sfx"},
 
 // ── AI 生成工具
-{n:"ChatGPT", u:"https://chatgpt.com/", c:"ai", d:"OpenAI 的 AI 對話助理，可寫文案、發想、問問題。", t:["文字", "對話"], s:"login", g:"tool"},
-{n:"Gemini", u:"https://gemini.google.com/app", c:"ai", d:"Google 的 AI 助理，可寫作、發想、分析圖片與檔案。", t:["文字", "對話"], s:"login", g:"tool"},
-{n:"Claude", u:"https://claude.ai/new", c:"ai", d:"Anthropic 的 AI 助理，擅長寫作、整理資料與寫程式。", t:["文字", "對話"], s:"login", g:"tool"},
-{n:"Krea", u:"https://www.krea.ai/", c:"ai", d:"AI 圖像生成與即時繪圖、圖片放大、影片生成。", t:["圖像", "影片"], s:"login", g:"tool"},
-{n:"Recraft", u:"https://www.recraft.ai/", c:"ai", d:"AI 生成向量圖、圖示與插畫，可輸出 SVG。免費版每天有額度。", t:["向量", "圖像"], s:"login", g:"tool"},
-{n:"Logo Diffusion", u:"https://app.logodiffusion.com/", c:"ai", d:"AI 生成 Logo 設計稿，免費額度有限。", t:["Logo"], s:"login", g:"tool"},
-{n:"Dreamina 即夢", u:"https://dreamina.capcut.com/zh-tw/", c:"ai", d:"CapCut（剪映）旗下 AI 圖片與影片生成工具。", t:["圖像", "影片"], s:"login", g:"tool"},
-{n:"Vidu", u:"https://www.vidu.com/zh/", c:"ai", d:"AI 影片生成，可用文字或圖片產生短影片。", t:["影片"], s:"login", g:"tool"},
-{n:"霧象 Fogsight", u:"https://fogsight.ai/", c:"ai", d:"輸入主題，AI 自動生成教學動畫短片。", t:["教學影片", "動畫"], s:"login", g:"tool"},
-{n:"MyMap.ai", u:"https://www.mymap.ai/", c:"ai", d:"AI 產生心智圖、流程圖與簡報架構。", t:["心智圖"], s:"login", g:"tool"},
-{n:"堆友 d.design", u:"https://d.design/", c:"ai", d:"阿里巴巴的 AI 設計平台，有 3D 線上編輯與 AI 生圖。", t:["3D", "圖像"], s:"login", g:"tool"},
-{n:"Janitor AI", u:"https://janitorai.com/", c:"ai", d:"AI 角色聊天平台，可與自訂角色對話。", t:["角色", "對話"], s:"login", g:"tool"},
-{n:"Animated Drawings", u:"https://sketch.metademolab.com/", c:"ai", d:"Meta 出品，上傳手繪人物自動變成會動的動畫。", t:["手繪", "動畫"], g:"tool"},
-{n:"標小智", u:"https://www.logosc.cn/", c:"ai", d:"輸入品牌名稱，AI 自動產生 Logo 與 VI。", t:["Logo", "簡中"], s:"login", g:"tool"},
-{n:"U鈣網", u:"https://www.uugai.com/", c:"ai", d:"輸入文字就能產生 Logo，可免費下載。", t:["Logo", "簡中"], g:"tool"},
-{n:"DesignEvo", u:"https://www.designevo.com/cn/", c:"ai", d:"8000 多個 Logo 模板，線上編輯產生 Logo。", t:["Logo", "模板"], s:"login", g:"tool"},
-{n:"Perplexity", u:"https://www.perplexity.ai/", c:"ai", d:"AI 搜尋引擎，回答會附上資料來源連結。", t:["搜尋", "對話"], s:"login", g:"tool"},
+{n:"ChatGPT", u:"https://chatgpt.com/", c:"ai", d:"OpenAI 的 AI 對話助理，可寫文案、發想、問問題。", t:["文字", "對話"], s:"login", g:"chat"},
+{n:"Gemini", u:"https://gemini.google.com/app", c:"ai", d:"Google 的 AI 助理，可寫作、發想、分析圖片與檔案。", t:["文字", "對話"], s:"login", g:"chat"},
+{n:"Claude", u:"https://claude.ai/new", c:"ai", d:"Anthropic 的 AI 助理，擅長寫作、整理資料與寫程式。", t:["文字", "對話"], s:"login", g:"chat"},
+{n:"Krea", u:"https://www.krea.ai/", c:"ai", d:"AI 圖像生成與即時繪圖、圖片放大、影片生成。", t:["圖像", "影片"], s:"login", g:"img"},
+{n:"Recraft", u:"https://www.recraft.ai/", c:"ai", d:"AI 生成向量圖、圖示與插畫，可輸出 SVG。免費版每天有額度。", t:["向量", "圖像"], s:"login", g:"img"},
+{n:"Logo Diffusion", u:"https://app.logodiffusion.com/", c:"ai", d:"AI 生成 Logo 設計稿，免費額度有限。", t:["Logo"], s:"login", g:"logo"},
+{n:"Dreamina 即夢", u:"https://dreamina.capcut.com/zh-tw/", c:"ai", d:"CapCut（剪映）旗下 AI 圖片與影片生成工具。", t:["圖像", "影片"], s:"login", g:"img"},
+{n:"Vidu", u:"https://www.vidu.com/zh/", c:"ai", d:"AI 影片生成，可用文字或圖片產生短影片。", t:["影片"], s:"login", g:"video"},
+{n:"霧象 Fogsight", u:"https://fogsight.ai/", c:"ai", d:"輸入主題，AI 自動生成教學動畫短片。", t:["教學影片", "動畫"], s:"login", g:"video"},
+{n:"MyMap.ai", u:"https://www.mymap.ai/", c:"ai", d:"AI 產生心智圖、流程圖與簡報架構。", t:["心智圖"], s:"login", g:"video"},
+{n:"堆友 d.design", u:"https://d.design/", c:"ai", d:"阿里巴巴的 AI 設計平台，有 3D 線上編輯與 AI 生圖。", t:["3D", "圖像"], s:"login", g:"img"},
+{n:"Janitor AI", u:"https://janitorai.com/", c:"ai", d:"AI 角色聊天平台，可與自訂角色對話。", t:["角色", "對話"], s:"login", g:"chat"},
+{n:"Animated Drawings", u:"https://sketch.metademolab.com/", c:"ai", d:"Meta 出品，上傳手繪人物自動變成會動的動畫。", t:["手繪", "動畫"], g:"img"},
+{n:"標小智", u:"https://www.logosc.cn/", c:"ai", d:"輸入品牌名稱，AI 自動產生 Logo 與 VI。", t:["Logo", "簡中"], s:"login", g:"logo"},
+{n:"U鈣網", u:"https://www.uugai.com/", c:"ai", d:"輸入文字就能產生 Logo，可免費下載。", t:["Logo", "簡中"], g:"logo"},
+{n:"DesignEvo", u:"https://www.designevo.com/cn/", c:"ai", d:"8000 多個 Logo 模板，線上編輯產生 Logo。", t:["Logo", "模板"], s:"login", g:"logo"},
+{n:"Perplexity", u:"https://www.perplexity.ai/", c:"ai", d:"AI 搜尋引擎，回答會附上資料來源連結。", t:["搜尋", "對話"], s:"login", g:"chat"},
 {n:"MotionSites", u:"https://motionsites.ai/", c:"ai", d:"動態網站設計範例集：3D、捲動動畫、Hero 區塊等，每個範例附 AI 生成網站用的提示詞；可免費瀏覽，完整提示詞需付費。", t:["網頁設計", "動態", "AI 提示詞"], s:"login", g:"prompt"},
 
 // ── 圖片小工具
