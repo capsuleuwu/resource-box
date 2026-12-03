@@ -174,6 +174,8 @@ a.title:focus{outline:none}
 .tags{display:flex;gap:8px;margin-top:auto;padding-top:4px;align-items:center}
 /* 標籤只排一行，放不下的自動收起，避免「標記失效」被擠到下一行 */
 .tags .tg{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0;max-height:22px;overflow:hidden}
+.tags .tg.trimmed{max-height:none}
+.tags .tg .tag.hide{display:none}
 .tags .mark{flex:none}
 .tag{font-size:11.5px;background:var(--chip);color:var(--sub);padding:1px 8px;border-radius:999px;cursor:pointer;border:0;font-family:inherit}
 .tag:hover{color:var(--accent)}
@@ -203,7 +205,7 @@ a.title:focus{outline:none}
 code{background:var(--chip);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
 .copy{font:inherit;font-size:12px;margin-left:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:1px 8px;cursor:pointer}
 footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 0 40px;border-top:1px solid var(--line)}
-@media (min-width:561px) and (max-width:1099px){ div.bar{padding-top:9px} .cats-wrap{margin-top:10px} }
+@media (min-width:561px) and (max-width:1099px){ div.bar{padding-top:9px} .cats-wrap{margin-top:10px} .cats-wrap .arrow{margin-top:0} }
 @media (min-width:561px) and (max-width:767px){ .stats .date,.stats .okall{display:none} header.wrap{padding-top:4px} div.bar{padding-top:5px} }
 @media (max-width:560px){ .ghead{justify-content:center;text-align:center} .gd{text-align:center} header.wrap{padding-top:11px;padding-bottom:0} div.bar{padding-top:4px} .cats-wrap{margin-top:10px} .hrow{flex-wrap:nowrap;align-items:baseline;gap:12px} .hrow .lead{display:none} h1{font-size:24px;flex:none} .stats{justify-content:flex-end;gap:3px 12px;font-size:11.5px;line-height:1.5} .stats .date,.stats .okall{display:none} .arrow{width:30px;height:30px} .grid{grid-template-columns:1fr;gap:10px} .search{flex-wrap:nowrap} .search input{font-size:15px;padding:9px 10px 9px 36px;background-position:11px center} .sel{min-width:0;width:104px;padding:0 8px;font-size:13px;gap:4px} .card{padding:12px} .stats{gap:6px 14px} }
 /* 超窄手機（≤360px）：狀態選單縮窄，讓搜尋欄提示文字不被截掉 */
@@ -641,7 +643,7 @@ const ITEMS = [
 {n:"iLovePDF", u:"https://www.ilovepdf.com/", c:"tool", d:"免費 PDF 合併、分割、壓縮、轉檔等線上工具。", t:["PDF"], g:"pdf"},
 {n:"Squoosh", u:"https://squoosh.app/", c:"tool", d:"Google 出品的圖片壓縮工具，左右對照畫質、可轉 WebP／AVIF，在瀏覽器裡處理不上傳。", t:["壓縮", "轉檔"], g:"compress"},
 {n:"Carbon", u:"https://carbon.now.sh/", c:"tool", d:"把程式碼做成好看的截圖，可選配色主題與字體。", t:["程式碼", "截圖"], g:"gen"},
-{n:"Adobe Express QR Code 產生器", u:"https://www.adobe.com/express/feature/image/qr-code-generator", c:"tool", d:"免費產生 QR Code，可改顏色、加 Logo，下載 PNG／JPEG／PDF；做好的 QR Code 永久有效不會過期。", t:["QR Code", "免費"], g:"gen"},
+{n:"Adobe Express QR Code 產生器", u:"https://www.adobe.com/express/feature/image/qr-code-generator", c:"tool", d:"免費產生 QR Code，可改顏色、加 Logo，下載 PNG／JPEG／PDF；做好的 QR Code 永久有效不會過期，不用登入。", t:["QR Code", "免費"], g:"gen"},
 {n:"木光製造所 LaserLab", u:"https://studio0808-laser-lab.vercel.app/", c:"tool", d:"中文雷切設計工具：吊飾、燈罩、夜燈、窗花、招牌、收納盒、拼圖、班級姓名批次等，直接輸出 SVG／DXF。", t:["雷切", "SVG", "中文"], g:"design"},
 {n:"Trello", u:"https://trello.com/", c:"work", d:"看板式任務管理工具。", t:["專案管理"], s:"login", g:"note"},
 {n:"TimeTree", u:"https://timetreeapp.com/", c:"work", d:"可多人共用的行事曆。", t:["行事曆"], s:"login", g:"note"},
@@ -770,6 +772,10 @@ const TIPS = [
       <div class="tags"><span class="tg">${i.t.map(t=>`<button class="tag" data-t="${esc(t)}">#${esc(t)}</button>`).join("")}</span><button class="mark" data-u="${esc(i.u)}">${isDead?"取消標記":"標記失效"}</button></div>
     </article>`;
   }
+  // 標籤只留第一行：放不下的標籤隱藏（取代裁切，讓標籤和「標記失效」上下置中對齊）
+  function trimTags(){ document.querySelectorAll("#list .tags .tg").forEach(g=>{ const ts=[...g.children]; ts.forEach(x=>x.classList.remove("hide")); g.classList.add("trimmed");
+      if(!ts.length) return; const top=ts[0].offsetTop; ts.forEach(x=>{ if(x.offsetTop>top+2) x.classList.add("hide"); }); }); }
+  let tt; window.addEventListener("resize",()=>{ clearTimeout(tt); tt=setTimeout(trimTags,150); });
   function render(){
     const q = $("#q").value.trim().toLowerCase();
     const st = $("#st").value;
@@ -786,6 +792,7 @@ const TIPS = [
     $("#tips").innerHTML = tips.map(tipCard).join("");
     $("#tips-sec").style.display = showTips ? "" : "none";
     renderStats();
+    trimTags();
   }
   // 選了單一分類時，分類標題只留說明；「全部」時才顯示圖示、名稱與數量
   function ghead(c, n){
@@ -885,7 +892,7 @@ const TIPS = [
   let st2; cs.addEventListener("scroll",()=>{ clearTimeout(st2); st2=setTimeout(()=>{ target=null; arrows(); },150); },{passive:true});
   // 寬度或字型載入後重新排版分類列，避免之後點選時才重算而跳動
   let rz, lastW=0;
-  function relayout(){ const p=page(); layout(); target=null; lastW=cs.clientWidth; cs.style.scrollBehavior="auto"; cs.scrollLeft=Math.min(p*step(),maxS()); cs.style.scrollBehavior=""; arrows(); }
+  function relayout(){ trimTags(); const p=page(); layout(); target=null; lastW=cs.clientWidth; cs.style.scrollBehavior="auto"; cs.scrollLeft=Math.min(p*step(),maxS()); cs.style.scrollBehavior=""; arrows(); }
   window.addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(relayout,120); });
   if(window.ResizeObserver) new ResizeObserver(()=>{ if(cs.clientWidth!==lastW){ clearTimeout(rz); rz=setTimeout(relayout,60); } }).observe(cs);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
@@ -946,11 +953,14 @@ const TIPS = [
   const sbw=()=>{ const z=parseFloat(document.documentElement.style.zoom)||1; document.documentElement.style.setProperty("--sbw",((window.innerWidth-document.documentElement.clientWidth)/z)+"px"); }; sbw(); window.addEventListener("resize",sbw);
   // 超窄螢幕用較短的搜尋提示
   const mqs=matchMedia("(max-width:420px)"); const ph=()=>{ $("#q").placeholder = mqs.matches ? "搜尋：去背、日文…" : "搜尋：去背、日文、可商用…"; }; ph(); try{ mqs.addEventListener("change",ph); }catch(e){}
-  renderCats(); render(); layout(); arrows();
+  // 用網址直接開某個分類時（例如 #tool），分類列要捲到那個按鈕所在的那一頁
+  function showActive(){ const ac=cs.querySelector('.cat[aria-pressed="true"]'); if(!ac) return; const p=Math.floor((ac.offsetLeft - cs.querySelector('.cat').offsetLeft + 2)/step());
+    target=null; cs.style.scrollBehavior="auto"; cs.style.scrollSnapType="none"; cs.scrollLeft=Math.min(p*step(),maxS()); cs.style.scrollSnapType=""; cs.style.scrollBehavior=""; arrows(); }
+  renderCats(); render(); layout(); arrows(); showActive();
   if(document.fonts) document.fonts.ready.then(()=>{ layout(); arrows(); });
   const act = cs.querySelector('[aria-pressed="true"]'); if(act && cat!=="all"){ cs.style.scrollBehavior="auto"; cs.scrollLeft=Math.min(Math.floor(act.offsetLeft/step())*step(),maxS()); cs.style.scrollBehavior=""; arrows(); }
   // 內容排好後顯示；字型最多等 1.2 秒，載好就重排一次再顯示
-  (function(){ const show=()=>{ try{ relayout(); }catch(e){} document.documentElement.classList.remove("boot"); };
+  (function(){ const show=()=>{ try{ relayout(); showActive(); }catch(e){} document.documentElement.classList.remove("boot"); };
     if(document.fonts && document.fonts.ready){ Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(show)); } else show(); })();
 })();
 </script>
