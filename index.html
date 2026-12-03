@@ -157,6 +157,10 @@ a.title:focus{outline:none}
 .tipcode .copy{flex:none;margin-left:auto}
 .tipcode a.copy{text-decoration:none;position:relative;z-index:2}
 .tipnote{font-size:12.5px;color:var(--sub)}
+.tipkeys{gap:6px;flex-wrap:wrap}
+.tipkeys kbd{font:600 13px/1 system-ui,sans-serif;padding:6px 9px;border-radius:7px;background:var(--chip);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink)}
+.tipkeys .plus{color:var(--sub);font-size:13px}
+.tipkeys .tipnote{margin-left:auto}
 .card.tip .title{flex:none}
 .card.dead{opacity:.55}
 .card.dead .title{text-decoration:line-through}
@@ -671,7 +675,8 @@ const ITEMS = [
 const TIPS = [
   {n:"電腦版 Google Drive 卡住", d:"關掉 Google Drive，按 Win + R 開啟「執行」視窗（或用檔案總管網址列）輸入下面路徑，刪除裡面的快取資料夾後重開。", code:"%LOCALAPPDATA%\\Google\\DriveFS"},
   {n:"Win + R 快速開啟", d:"按 Windows 鍵 + R 會跳出「執行」視窗，輸入路徑或指令再按 Enter，就能直接開資料夾或程式。例如輸入下面指令會打開暫存資料夾，刪掉裡面的檔案可以清出空間。", code:"%temp%"},
-  {n:"電子乖乖", d:"綠色乖乖 360° 旋轉影片（黑底 MP4），放在電腦桌面或螢幕保護程式，祈求電腦和檔案「乖乖」不當機。", url:"https://capsuleuwu.github.io/resource-box/files/kuaikuai.mp4", btn:"下載影片", note:"MP4・約 500 KB"}
+  {n:"電子乖乖", d:"綠色乖乖 360° 旋轉影片（黑底 MP4），放在電腦桌面或螢幕保護程式，祈求電腦和檔案「乖乖」不當機。", url:"https://capsuleuwu.github.io/resource-box/files/kuaikuai.mp4", btn:"下載影片", note:"MP4・約 500 KB"},
+  {n:"網頁強制重新整理", d:"網頁改版了卻還是看到舊畫面、排版跑掉時，按這組快速鍵會忽略暫存檔、重新下載整個網頁。Mac 請按 Cmd + Shift + R。", keys:["Ctrl","Shift","R"], note:"Windows／Chrome、Edge"}
 ];
 
 </script>
@@ -801,6 +806,7 @@ const TIPS = [
   function tipCard(t){
     // 小撇步：有指令就顯示「複製」；有網址就顯示「開啟／下載」按鈕
     const tail = t.code ? `<div class="tipcode"><code>${esc(t.code)}</code><button class="copy" data-copy="${esc(t.code)}">複製</button>${t.url?`<a class="copy" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.btn||"開啟")}</a>`:""}</div>`
+               : t.keys ? `<div class="tipcode tipkeys">${t.keys.map(k=>`<kbd>${esc(k)}</kbd>`).join('<span class="plus">+</span>')}${t.note?`<span class="tipnote">${esc(t.note)}</span>`:""}</div>`
                : t.url ? `<div class="tipcode"><span class="tipnote">${esc(t.note||"")}</span><a class="copy" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.btn||"開啟")}</a></div>` : "";
     return `<article class="card tip"><div class="title">${esc(t.n)}</div><p class="desc">${esc(t.d)}</p>${tail}</article>`; }
   $("#legend").innerHTML = Object.entries(STATUS).map(([k,o])=>`<div><span class="badge b-${k}">${o.label}</span>${esc(o.tip)}</div>`).join("");
