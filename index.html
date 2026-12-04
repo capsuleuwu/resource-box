@@ -310,7 +310,7 @@ const CATS = [
   {id:"tips", name:"小撇步", icon:"!", d:"電腦與軟體常見問題的解決方法"}
 ];
 
-const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}, ai:{chat:"AI 對話・搜尋",img:"AI 圖像・設計",logo:"AI Logo 產生",video:"AI 影片・圖表",prompt:"提示詞 Prompt"}, motion:{plugin:"AE 外掛・腳本",ref:"AE 參考・圖鑑",tpl:"模板・素材",app:"動畫軟體・線上工具",ai:"AI 動畫工具"}, tool:{design:"線上設計",img:"圖片處理",gen:"圖形產生器",compress:"壓縮・轉檔",pdf:"PDF 工具",video:"影音錄製・剪輯"}, work:{cloud:"雲端硬碟",note:"筆記・行程",lang:"翻譯・寫作",info:"查資料",util:"電腦・網路小工具",sec:"資安檢查",other:"其他"}};
+const SUBS = {illust:{vec:"向量圖",px:"像素圖",tpl:"模板"}, media:{photo:"照片",video:"影片",both:"照片＋影片"}, font:{zh:"中文",en:"英文",zhen:"中文＋英文",ja:"日文"}, audio:{sfx:"音效庫",ai:"AI 作曲",tts:"文字轉語音"}, ai:{chat:"AI 對話・搜尋",img:"AI 圖像・設計",logo:"AI Logo 產生",video:"AI 影片・圖表",nav:"AI 工具導航",prompt:"提示詞 Prompt"}, motion:{plugin:"AE 外掛・腳本",ref:"AE 參考・圖鑑",tpl:"模板・素材",app:"動畫軟體・線上工具",ai:"AI 動畫工具"}, tool:{design:"線上設計",img:"圖片處理",gen:"圖形產生器",compress:"壓縮・轉檔",pdf:"PDF 工具",video:"影音錄製・剪輯"}, work:{cloud:"雲端硬碟",note:"筆記・行程",lang:"翻譯・寫作",info:"查資料",util:"電腦・網路小工具",sec:"資安檢查",other:"其他"}};
 
 const STATUS = {
   login:{label:"登入", tip:"有帳號登入功能，部分內容需登入"},
@@ -523,6 +523,7 @@ const ITEMS = [
 {n:"Vidu", u:"https://www.vidu.com/zh/", c:"ai", d:"AI 影片生成，可用文字或圖片產生短影片。", t:["影片"], s:"login", g:"video"},
 {n:"霧象 Fogsight", u:"https://fogsight.ai/", c:"ai", d:"輸入主題，AI 自動生成教學動畫短片。", t:["教學影片", "動畫"], s:"login", g:"video"},
 {n:"MyMap.ai", u:"https://www.mymap.ai/", c:"ai", d:"AI 產生心智圖、流程圖與簡報架構。", t:["心智圖"], s:"login", g:"video"},
+{n:"There's An AI For That", u:"https://theresanaiforthat.com/", c:"ai", d:"全球最大的 AI 工具目錄，收錄數萬個 AI 工具，可依用途搜尋、看排行與評價。", t:["AI 導航", "找工具"], g:"nav"},
 {n:"堆友 d.design", u:"https://d.design/", c:"ai", d:"阿里巴巴的 AI 設計平台，有 3D 線上編輯與 AI 生圖。", t:["3D", "圖像"], s:"login", g:"img"},
 {n:"Janitor AI", u:"https://janitorai.com/", c:"ai", d:"AI 角色聊天平台，可與自訂角色對話。", t:["角色", "對話"], s:"login", g:"chat"},
 {n:"Animated Drawings", u:"https://sketch.metademolab.com/", c:"ai", d:"Meta 出品，上傳手繪人物自動變成會動的動畫。", t:["手繪", "動畫"], g:"img"},
@@ -533,7 +534,7 @@ const ITEMS = [
 {n:"MotionSites", u:"https://motionsites.ai/", c:"ai", d:"動態網站設計範例集：3D、捲動動畫、Hero 區塊等，每個範例附 AI 生成網站用的提示詞；可免費瀏覽，完整提示詞需付費。", t:["網頁設計", "動態", "AI 提示詞"], s:"login", g:"prompt"},
 
 // ── 圖片小工具
-{n:"remove.bg", u:"https://www.remove.bg/zh", c:"tool", d:"上傳照片自動去背，幾秒完成。", t:["去背"], s:"login", g:"img"},
+{n:"remove.bg（已併入 Canva）", u:"https://www.canva.com/zh_tw/features/background-remover/", c:"tool", d:"remove.bg 已併入 Canva，現在改用 Canva 的線上去背工具：上傳照片自動去背，幾秒完成。", t:["去背"], s:"login", g:"img"},
 {n:"Bigjpg AI 圖片放大", u:"https://bigjpg.com/", c:"tool", d:"用 AI 把小圖放大且不糊，特別適合插畫、動漫圖。", t:["放大", "AI"], s:"login", g:"img"},
 {n:"翰墨 AI 矢量圖轉換", u:"https://www.hanmoai.com/", c:"tool", d:"把 JPG/PNG 轉成 SVG、DXF、EPS 等向量格式的線上工具。", t:["向量化"], s:"login", g:"img"},
 {n:"SauceNAO 以圖搜圖", u:"https://saucenao.com/", c:"tool", d:"上傳圖片找原始出處，找插畫作者特別準。", t:["以圖搜圖"], s:"login", g:"img"},
